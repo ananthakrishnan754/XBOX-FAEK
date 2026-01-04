@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redeem your code or gift card | Xbox</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="xbox-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <svg class="xbox-logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="55" fill="#107C10"/>
+                    <path d="M102.3 35.8C91 22.1 76.5 14.5 60 14.5c-16.5 0-31 7.6-42.3 21.3 12.6 1.4 27.8 7.4 42.3 22.8 14.5-15.4 29.7-21.4 42.3-22.8z" fill="#fff"/>
+                    <path d="M17.7 84.2C29 97.9 43.5 105.5 60 105.5c16.5 0 31-7.6 42.3-21.3-12.6-1.4-27.8-7.4-42.3-22.8-14.5 15.4-29.7 21.4-42.3 22.8z" fill="#fff"/>
+                </svg>
+                <span class="brand-divider">|</span>
+                <span class="page-title">Redeem</span>
+            </div>
+            <div class="user-section">
+                <div class="user-avatar"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="view-redeem" class="card active">
+            <h1>Redeem your code</h1>
+            <p class="subtitle">Enter the 25-character code found on your gift card or receipt.</p>
+            
+            <div class="input-group">
+                <input type="text" 
+                       id="code-input" 
+                       maxlength="29" 
+                       placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" 
+                       spellcheck="false"
+                       autocomplete="off">
+                <span id="char-count">0 / 25</span>
+            </div>
+
+            <div class="button-group">
+                <button id="btn-next" class="btn btn-primary" disabled>Next</button>
+                <button class="btn btn-secondary">Cancel</button>
+            </div>
+        </section>
+
+        <section id="view-confirm" class="card">
+            <div class="confirm-header">
+                <svg class="xbox-logo-small" viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="55" fill="#107C10"/>
+                    <path d="M102.3 35.8C91 22.1 76.5 14.5 60 14.5c-16.5 0-31 7.6-42.3 21.3 12.6 1.4 27.8 7.4 42.3 22.8 14.5-15.4 29.7-21.4 42.3-22.8z" fill="#fff"/>
+                    <path d="M17.7 84.2C29 97.9 43.5 105.5 60 105.5c16.5 0 31-7.6 42.3-21.3-12.6-1.4-27.8-7.4-42.3-22.8-14.5 15.4-29.7 21.4-42.3 22.8z" fill="#fff"/>
+                </svg>
+                <h2>Confirm your redemption</h2>
+            </div>
+            
+            <div class="product-preview">
+                <div class="product-icon">
+                    <img src="https://img-prod-cms-rt-microsoft-com.akamaized.net/cms/api/am/imageMedia/RE4r7fX?ver=708d" alt="Game Pass">
+                </div>
+                <div class="product-details">
+                    <h3>Xbox Game Pass Ultimate – 1 Month</h3>
+                    <p class="price-strikethrough">$14.99</p>
+                    <p class="price-free">Free with code</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <p>Once you confirm, the subscription will be added to <strong>gamer@outlook.com</strong>.</p>
+            </div>
+
+            <div class="button-group">
+                <button id="btn-confirm" class="btn btn-primary">Confirm</button>
+                <button id="btn-back" class="btn btn-secondary">Back</button>
+            </div>
+        </section>
+
+        <section id="view-success" class="card">
+            <div class="success-icon">
+                <div class="checkmark-circle">
+                    <svg viewBox="0 0 52 52">
+                        <circle cx="26" cy="26" r="25" fill="none"/>
+                        <path fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                </div>
+            </div>
+            <h1>Code redeemed successfully!</h1>
+            <p class="subtitle">Your subscription is now active. You're ready to play.</p>
+            
+            <div class="transaction-details">
+                <p>Transaction ID: <span class="id-text">XBX-99234-RTQ-8821</span></p>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-primary">Go to Microsoft Store</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

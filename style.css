@@ -1,0 +1,302 @@
+:root {
+    --xbox-green: #107c10;
+    --xbox-green-hover: #1a8e1a;
+    --bg-black: #0f0f0f;
+    --card-bg: #1a1a1a;
+    --text-white: #ffffff;
+    --text-grey: #a0a0a0;
+    --input-bg: #2b2b2b;
+    --btn-disabled: #3a3a3a;
+    --radius: 4px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-black);
+    color: var(--text-white);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Styles */
+.xbox-header {
+    height: 60px;
+    background: #000;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+    border-bottom: 1px solid #222;
+}
+
+.header-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.xbox-logo {
+    width: 32px;
+    height: 32px;
+}
+
+.brand-divider {
+    color: #444;
+    font-size: 20px;
+    font-weight: 200;
+}
+
+.page-title {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.user-avatar {
+    width: 34px;
+    height: 34px;
+    background: #444;
+    border-radius: 50%;
+    border: 2px solid #666;
+}
+
+/* Main Container */
+.container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.card {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 500px;
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.card.active {
+    display: block;
+    animation: slideIn 0.5s forwards;
+}
+
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.subtitle {
+    color: var(--text-grey);
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+/* Input Styles */
+.input-group {
+    position: relative;
+    margin-bottom: 40px;
+}
+
+#code-input {
+    width: 100%;
+    background: var(--input-bg);
+    border: 2px solid transparent;
+    border-bottom: 2px solid #555;
+    padding: 15px;
+    color: white;
+    font-size: 1.2rem;
+    font-family: 'Courier New', Courier, monospace;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+#code-input:focus {
+    outline: none;
+    border-bottom-color: var(--xbox-green);
+    background: #333;
+}
+
+#char-count {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--text-grey);
+    text-align: right;
+}
+
+/* Buttons */
+.button-group {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.btn {
+    padding: 10px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: var(--radius);
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: var(--xbox-green);
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--xbox-green-hover);
+}
+
+.btn-primary:disabled {
+    background: var(--btn-disabled);
+    color: #888;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-grey);
+}
+
+.btn-secondary:hover {
+    color: white;
+}
+
+/* Confirmation Screen Specifics */
+.confirm-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.xbox-logo-small {
+    width: 40px;
+    height: 40px;
+}
+
+.product-preview {
+    display: flex;
+    background: #252525;
+    padding: 20px;
+    border-radius: var(--radius);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.product-icon img {
+    width: 80px;
+    border-radius: 4px;
+}
+
+.product-details h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.price-strikethrough {
+    text-decoration: line-through;
+    color: var(--text-grey);
+    font-size: 14px;
+}
+
+.price-free {
+    color: var(--xbox-green);
+    font-weight: bold;
+}
+
+.info-box {
+    margin-bottom: 30px;
+    font-size: 14px;
+    color: var(--text-grey);
+}
+
+.info-box strong {
+    color: white;
+}
+
+/* Success Screen Specifics */
+.success-icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.checkmark-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 4px solid var(--xbox-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.checkmark-circle svg {
+    width: 50px;
+    stroke: var(--xbox-green);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.transaction-details {
+    background: #252525;
+    padding: 15px;
+    text-align: center;
+    border-radius: var(--radius);
+    margin: 25px 0;
+}
+
+.id-text {
+    font-family: monospace;
+    color: var(--xbox-green);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    .card {
+        padding: 25px;
+    }
+    
+    h1 { font-size: 22px; }
+    
+    .button-group {
+        flex-direction: column;
+    }
+    
+    .btn { width: 100%; }
+}
